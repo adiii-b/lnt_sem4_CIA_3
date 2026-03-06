@@ -225,3 +225,197 @@
     font-size: 1.2rem;
     margin-top: 40px;
 }
+
+/* ── Feature 3: Suggested Seats ─────────────────────────── */
+.seat-wrapper.suggested .seat-back,
+.seat-wrapper.suggested .seat-cushion,
+.seat-wrapper.suggested .arm-rest {
+    fill: #00e5ff;
+    opacity: 0.75;
+}
+
+.seat-wrapper.suggested {
+    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.8));
+    animation: pulse-suggest 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-suggest {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.6));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 12px rgba(0, 229, 255, 1));
+    }
+}
+
+.suggest-btn-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.suggest-btn {
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(124, 58, 237, 0.15));
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    color: #00e5ff;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.3px;
+}
+
+.suggest-btn:hover {
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.28), rgba(124, 58, 237, 0.28));
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.suggest-hint {
+    font-size: 0.85rem;
+    color: rgba(0, 229, 255, 0.7);
+    font-style: italic;
+}
+
+.suggested-mock {
+    background-color: #00e5ff !important;
+    box-shadow: 0 0 6px rgba(0, 229, 255, 0.8);
+}
+
+/* ── Feature 2: Pricing Legend ───────────────────────────── */
+.pricing-legend {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.pricing-tier {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary, rgba(255, 255, 255, 0.6));
+}
+
+.tier-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.pricing-tier.front .tier-dot {
+    background-color: #94a3b8;
+}
+
+.pricing-tier.middle .tier-dot {
+    background-color: #7c3aed;
+}
+
+.pricing-tier.back .tier-dot {
+    background-color: #ffd700;
+}
+
+/* ── Feature 4: Held Seats ───────────────────────────────── */
+
+/* Amber fill for held seat SVG */
+.seat-wrapper.held .seat-back,
+.seat-wrapper.held .seat-cushion,
+.seat-wrapper.held .arm-rest {
+    fill: #f59e0b;
+}
+
+/* Subtle breathing glow so user knows it's live */
+.seat-wrapper.held {
+    cursor: pointer;
+    animation: breathe-hold 2s ease-in-out infinite;
+}
+
+@keyframes breathe-hold {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.5));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.9));
+    }
+}
+
+/* Legend swatch */
+.held-mock {
+    background-color: #f59e0b !important;
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.7);
+}
+
+/* ── Hold Timer Banner ────────────────────────────────────── */
+.hold-timer-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 50px;
+    padding: 10px 24px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.hold-icon {
+    font-size: 1.1rem;
+}
+
+.hold-label {
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* Live countdown display */
+.countdown {
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #f59e0b;
+    letter-spacing: 1px;
+    min-width: 52px;
+    text-align: center;
+    transition: color 0.3s;
+}
+
+/* When ≤30 seconds remain, turn red and pulse */
+.countdown.urgent {
+    color: #ef4444;
+    animation: blink-urgent 0.8s ease-in-out infinite;
+}
+
+@keyframes blink-urgent {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+.hold-hint {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    font-style: italic;
+}

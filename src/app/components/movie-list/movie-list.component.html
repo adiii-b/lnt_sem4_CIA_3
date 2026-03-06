@@ -1,7 +1,17 @@
 <div class="container">
-    <h2 class="section-title">Now Showing</h2>
+    <h2 class="section-title">now change</h2>
+
+    <div class="search-bar-wrapper">
+        <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" [(ngModel)]="searchQuery" placeholder="Search by title or genre..." class="search-input"
+                id="movie-search-input" autocomplete="off" />
+            <button *ngIf="searchQuery" class="search-clear" (click)="searchQuery = ''" title="Clear search">✕</button>
+        </div>
+    </div>
+
     <div class="movie-grid">
-        <mat-card *ngFor="let movie of movies$ | async" class="movie-card">
+        <mat-card *ngFor="let movie of movies$ | async | movieFilter:searchQuery" class="movie-card">
             <img mat-card-image [src]="movie.posterUrl" [alt]="movie.title">
             <mat-card-content>
                 <h3 class="movie-title">{{ movie.title }}</h3>
@@ -15,5 +25,9 @@
                 <button mat-raised-button color="primary" [routerLink]="['/movie', movie.id]">Book Now</button>
             </mat-card-actions>
         </mat-card>
+    </div>
+
+    <div class="no-results" *ngIf="(movies$ | async | movieFilter:searchQuery)?.length === 0">
+        <p>No movies found for "<strong>{{ searchQuery }}</strong>"</p>
     </div>
 </div>

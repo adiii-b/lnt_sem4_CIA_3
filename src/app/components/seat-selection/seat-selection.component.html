@@ -4,12 +4,33 @@
         <div class="screen-text">SCREEN</div>
     </div>
 
+    <!-- Feature 4: Hold Timer Banner — shown only when seats are held -->
+    <div class="hold-timer-banner" *ngIf="heldSeats.length > 0">
+        <span class="hold-icon">⏳</span>
+        <span class="hold-label">Seats reserved for:</span>
+        <span class="countdown" [class.urgent]="holdSecondsRemaining <= 30">
+            {{ formatCountdown(holdSecondsRemaining) }}
+        </span>
+        <span class="hold-hint">· Click a held seat to release it</span>
+    </div>
+
+    <!-- Feature 3: Suggest Best Seats Button -->
+    <div class="suggest-btn-wrapper" *ngIf="seatLayout.length > 0">
+        <button class="suggest-btn" (click)="suggestSeats()" title="Highlight best available seats">
+            ✨ Suggest Best Seats
+        </button>
+        <span class="suggest-hint" *ngIf="suggestedSeats.size > 0">
+            {{ suggestedSeats.size }} seat(s) highlighted — click to select
+        </span>
+    </div>
+
     <div class="seat-grid" *ngIf="seatLayout.length > 0; else loading">
         <div *ngFor="let row of seatLayout" class="seat-row">
             <div class="row-label">{{ row[0].row }}</div>
             <div *ngFor="let seat of row" class="seat-wrapper" [class.available]="seat.status === 'available'"
                 [class.booked]="seat.status === 'booked'" [class.selected]="seat.status === 'selected'"
-                [class.premium]="seat.type === 'premium'" (click)="toggleSeat(seat)">
+                [class.held]="seat.status === 'held'" [class.premium]="seat.type === 'premium'"
+                [class.suggested]="suggestedSeats.has(seat)" (click)="toggleSeat(seat)">
                 <!-- SVG Seat Icon -->
                 <svg width="40" height="40" viewBox="0 0 100 100" class="seat-icon">
                     <path
@@ -32,6 +53,22 @@
         </div>
     </ng-template>
 
+    <!-- Feature 2: Pricing Legend -->
+    <div class="pricing-legend" *ngIf="seatLayout.length > 0">
+        <div class="pricing-tier front">
+            <span class="tier-dot"></span>
+            <span>Front (A–B) — ₹150</span>
+        </div>
+        <div class="pricing-tier middle">
+            <span class="tier-dot"></span>
+            <span>Middle (C–E) — ₹200</span>
+        </div>
+        <div class="pricing-tier back">
+            <span class="tier-dot"></span>
+            <span>Back (F–H) — ₹250</span>
+        </div>
+    </div>
+
     <div class="legend">
         <div class="legend-item">
             <div class="seat-wrapper available small">
@@ -39,9 +76,9 @@
             </div> Available
         </div>
         <div class="legend-item">
-            <div class="seat-wrapper selected small">
-                <div class="seat-icon-mock"></div>
-            </div> Selected
+            <div class="seat-wrapper held small">
+                <div class="seat-icon-mock held-mock"></div>
+            </div> Held (yours)
         </div>
         <div class="legend-item">
             <div class="seat-wrapper booked small">
@@ -52,6 +89,11 @@
             <div class="seat-wrapper premium available small">
                 <div class="seat-icon-mock"></div>
             </div> Premium
+        </div>
+        <div class="legend-item">
+            <div class="seat-wrapper suggested small">
+                <div class="seat-icon-mock suggested-mock"></div>
+            </div> Suggested
         </div>
     </div>
 
@@ -64,7 +106,7 @@
             <span class="label">Seats</span>
             <span class="value">{{ getSelectedSeatsString() || 'None' }}</span>
         </div>
-        <button mat-raised-button color="primary" class="confirm-btn" [disabled]="selectedSeats.length === 0"
+        <button mat-raised-button color="primary" class="confirm-btn" [disabled]="heldSeats.length === 0"
             (click)="proceedToBooking()">
             Proceed to Payment
         </button>
